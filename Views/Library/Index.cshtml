@@ -1,8 +1,9 @@
-﻿@model Library
+﻿@model Matiga_PRELIM_A3.Models.LibraryViewModel
 
-
+<h2>Borrowers Name: @Model.User.Username</h2>
+<h3>Email: @Model.User.Email</h3>
 <div class="text-center">
-    <h3 class="display-4""><b>Borrower: Shoyou Matiga</b></h3>
+    <h3 class="display-4""></h3>
      <table class="table table-striped table-bordered table-hover" style="background-color: #ffe6f0; color: #4b004b;border: 1px solid black; border-collapse: collapse;">
          <thead>
              <tr>
@@ -13,14 +14,14 @@
                  <th> <b> Date Returned </b></th>
              </tr>
              </thead>
-            @foreach (var Book in Model.ListOfBooks)
+            @foreach (var Book in Model.Library.ListOfBooks)
             {
                 <tr>
                 <td><b> @Book.Title </b></td>
                 <td><b> @Book.Author.AuthorName</b> </td>
                 <td><b> @Book.genre </b></td>
-                <td> <b>@Book.DateBorrowed </b></td>
-                <td> <b>@Book.DateReturned </b></td>
+                <td><b>@(Book.DateBorrowed?.ToString("yyyy-MM-dd") ?? "N/A")</b></td>
+                <td> <b>@(Book.DateReturned?.ToString("yyyy-MM-dd") ?? "-") </b></td>
                 </tr>
             }
 </div>
